@@ -10,6 +10,9 @@
 -- TODO: Add `@param name type` into key-value pattern textobject.
 -- TODO: Add `identifier` textobject. Useful when wanting to jump to function name.
 -- TODO: Rename this file to "textobjects.lua".
+-- TODO: Create `move` helper function that takes 6 functions (next/prev of start/end/enclosing) and
+-- makes them repeatable (creates a mark?). Replace all the logic in mini_ai, repeatable_move config
+-- and other places with it.
 
 vim.keymap.set({ 'x', 'o' }, 'iz', function()
   vim.cmd 'normal! \27'
