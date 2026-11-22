@@ -238,7 +238,6 @@ return {
         { name = 'type', kind = 'keyword', hl = '@type', text = 'full', filters = { 'include', { prisma = prisma_filter_model } } },
         { name = 'function', kind = 'function', text = 'preceding' },
         { name = 'method', kind = 'function.method' },
-        { name = 'return', kind = 'return.inner', hl = '@keyword', chars = 10 },
         { name = 'constructor', kind = 'constructor' },
         { name = 'call fn', kind = 'function.call', text = 'full', chars = 10 },
         { name = 'call mtd', kind = 'function.method.call', text = 'full', chars = 10 },
@@ -263,6 +262,7 @@ return {
         { name = 'number', kind = 'number', chars = 120 },
         { name = 'comment', kind = 'comment', chars = 200 },
         { name = 'documentation', kind = 'comment.documentation', chars = 190 },
+        { name = 'return', kind = 'return.inner', hl = '@keyword', chars = 10 },
       }
       vim.keymap.set('n', '<leader>st', function()
         pickers.treesitter { query_files = query_files, captures = captures }
