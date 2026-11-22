@@ -132,6 +132,7 @@ return {
             },
           },
           {
+            -- TODO: Don't include current line.
             name = 'buffer_lines',
             priority = 400,
             keyword_length = 2,

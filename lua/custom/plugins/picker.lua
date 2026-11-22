@@ -1,5 +1,6 @@
 -- Make help buffers be listed.
 vim.api.nvim_create_autocmd('FileType', {
+  -- TODO: Include more: man pages, markdown help pages (cmp-buffer).
   pattern = 'help',
   callback = function()
     vim.bo.buflisted = true

@@ -134,6 +134,7 @@ local function goto_definition()
 end
 
 return {
+  -- TODO: In lua when `gd` on field don't ask where to jump. Likewise on `x = ...` functions.
   {
     -- `lazydev` configures Lua LSP for your Neovim config, runtime and plugins
     -- used for completion, annotations and signatures of Neovim apis

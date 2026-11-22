@@ -10,6 +10,7 @@
 -- TODO: Add `@param name type` into key-value pattern textobject.
 -- TODO: Add `identifier` textobject. Useful when wanting to jump to function name.
 -- TODO: Rename this file to "textobjects.lua".
+-- TODO: Operator textobject for navigation?
 
 vim.keymap.set({ 'x', 'o' }, 'iz', function()
   vim.cmd 'normal! \27'
@@ -290,6 +291,7 @@ end
 --- @param side 'left' | 'right'
 --- @param dir 'next' | 'prev'
 mini_ai.move = function(textobject, side, dir)
+  -- FIX: textobject nested in another doesn't get picked up: in `* { { } }` ]} jumps to the 2nd }.
   local ai = require 'mini.ai'
   local lua = require 'custom.utils.lua'
 
@@ -589,6 +591,7 @@ return {
         require('custom.plugins.treesitter.move').goto_sibling_prev_start(opts)
       end, { desc = 'Go to previous block in the same depth' })
 
+      -- TODO: Does it even exist?
       ts.map('block', 'b', 'B', 'b', 'b')
 
       ts.map('yield', 'y', 'Y', 'y', 'y')

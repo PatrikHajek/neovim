@@ -1,5 +1,7 @@
 ;; extends
 
+; TODO: rainbow delimiters don't highlight interpolation
+
 ; [[ Standard ]]
 
 ; Statements
@@ -152,6 +154,8 @@
   returns: _ @return.inner)
 
 ; Add @expression.
+
+; TODO: Add `await`
 
 (prefix_unary_expression
   _ @expression.inner
