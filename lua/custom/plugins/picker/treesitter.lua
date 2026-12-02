@@ -21,6 +21,7 @@ local M = {}
 -- TODO: Create custom query_files for the language for more difficult filters rather than using
 -- filter function? Or maybe not even query files, rather just query them directly (`struct_item`).
 -- Custom query_files are much cleaner I think, for code and config.
+-- TODO: Create project-wide treesitter search using the treesitter CLI. Use `<leader>sT`.
 
 -- [[ Types ]]
 
@@ -93,6 +94,9 @@ local function make_entry(bufnr, displayer, padding_length)
     end
 
     return {
+      -- FIX: Prioritize text over capture name. Writing "parameter" should first display results
+      -- with the name "parameter" and only then captures that are "@parameter". Add @ to prioritize
+      -- searching by the capture name over text.
       ordinal = ('%s %s %s %s'):format(entry.capture.name, entry.text, cord, padding),
       lnum = entry.lnum,
       col = entry.col,

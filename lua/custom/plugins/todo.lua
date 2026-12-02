@@ -31,6 +31,7 @@ return {
       },
     },
     init = function()
+      -- TODO: Change color of PERF.
       vim.keymap.set('n', '<leader>tt', ':TodoTelescope<CR>', { desc = 'Search [T]odos using [T]elescope' })
       vim.keymap.set('n', '<leader>lt', ':Trouble todo<CR>', { desc = '[L]ist [T]odos' })
 
