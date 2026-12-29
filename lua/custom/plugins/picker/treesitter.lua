@@ -30,6 +30,12 @@ local M = {}
 --- The order matters. Values with lower index are prioritized if there is a conflict.
 --- Multiple matches with the same text are compared and the value with the lower index wins.
 --- @field captures picker.treesitter.Capture[]
+--- The line length of the current file at which subtree parsing is skipped to save on performance.
+---
+--- To disable this, set it to a large number (like `1_000_000`).
+---
+--- Default: `5000`
+--- @field skip_subtrees? integer
 
 --- @class picker.treesitter.Capture
 --- Treesitter capture.
@@ -129,6 +135,7 @@ local telescope_entry_display = require 'telescope.pickers.entry_display'
 --- @param opts picker.treesitter.Opts
 M.treesitter = function(opts)
   local show_everything = #opts.captures == 0
+  local skip_subtrees = (opts.skip_subtrees or 5000) <= vim.api.nvim_buf_line_count(0)
 
   --- @type { [string]: picker.treesitter.Capture[] }
   local captures_by_kind = {}
@@ -146,12 +153,16 @@ M.treesitter = function(opts)
     return
   end
   -- Force a full parse of the whole buffer.
-  parser:parse(true)
+  parser:parse(not skip_subtrees)
 
   --- @type picker.treesitter.Entry[]
   local results = {}
   parser:for_each_tree(function(tstree, lang_tree)
     local tree_lang = lang_tree:lang()
+    if skip_subtrees and lang_tree ~= parser then
+      return
+    end
+
     local root = tstree:root()
 
     for _, query_file in ipairs(opts.query_files) do
