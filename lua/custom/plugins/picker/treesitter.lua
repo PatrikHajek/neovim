@@ -86,7 +86,7 @@ local function make_entry(bufnr, displayer, padding_length)
   return function(entry)
     local icon = entry.capture.name:sub(1, 1):upper()
 
-    PADDING_CHAR = '\1'
+    local PADDING_CHAR = '\1'
     local padding = PADDING_CHAR:rep(padding_length - #entry.capture.name - #tostring(entry.lnum) - #tostring(entry.col))
     if entry.capture.chars then
       padding = padding .. PADDING_CHAR:rep(entry.capture.chars)
