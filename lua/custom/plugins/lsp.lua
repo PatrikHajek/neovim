@@ -16,6 +16,7 @@ local function get_servers()
     -- formatters
     prettierd = {},
     black = {},
+    deno = {}, -- used for deno_fmt
 
     -- linters
     eslint_d = {},
@@ -400,7 +401,7 @@ return {
         json = { 'prettierd' },
         html = { 'prettierd' },
         css = { 'prettierd' },
-        markdown = { 'prettierd' },
+        markdown = { 'deno_fmt' },
         python = { 'black' },
       },
     },
